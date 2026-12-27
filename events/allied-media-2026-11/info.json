@@ -1,6 +1,7 @@
 {
+  "title": "Allied Media attack disrupts newspapers",
   "organisation": "Allied Media",
-  "summary": "The Otago Daily Times publisher had production systems disrupted and newspapers delayed. It later told subscribers their bank account numbers may have been accessed.",
+  "summary": "Production systems were disrupted at the Otago Daily Times' publisher, delaying newspapers. It later told subscribers their bank account numbers may have been accessed.",
   "ai_role": "not established",
   "checked": false,
   "sources": [
@@ -11,6 +12,10 @@
     {
       "title": "RNZ roundup",
       "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks"
+    },
+    {
+      "title": "RNZ, titles affected",
+      "url": "https://www.rnz.co.nz/news/science-and-technology/2772698/cyber-attacks-a-month-of-hacks-breaches-and-shutdowns"
     }
   ]
 }

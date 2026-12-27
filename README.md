@@ -10,11 +10,12 @@ Then open http://localhost:8000.
 
 ## Add an incident
 
-1. Add a line to `events.csv`: `date,title,id`. Dates are `YYYY-MM-DD`, from 2026-11-01 on (to go earlier, change `START` in `timeline.js`). Use the date the incident became public, or the date it was found if that is unclear. IDs use lowercase letters, numbers and hyphens.
-2. Create `events/<id>/info.json`:
+1. Add a line to `events.csv` for each service that was hit: `date,service,id`. If one hack hit several services, give each its own line with the same ID. Dates are `YYYY-MM-DD`, from 2026-11-01 on (to go earlier, change `START` in `timeline.js`). Use the date it became public, or the date it was found if that is unclear. IDs use lowercase letters, numbers and hyphens.
+2. Create one `events/<id>/info.json` for the hack:
 
 ```json
 {
+  "title": "Example Ltd says customer details were accessed",
   "organisation": "Example Ltd",
   "summary": "What happened, in a sentence or two.",
   "ai_role": "not established",
@@ -26,8 +27,6 @@ Then open http://localhost:8000.
 ```
 
 3. If you have a screenshot, put it in the same folder. If not, leave out both screenshot lines.
-
-If one breach hit several organisations, such as shops sharing a supplier, add `"affected": ["Shop one", "Shop two"]`. Each name flies past on its own.
 
 For `ai_role`, say who made the claim, such as "The company says attackers used AI tools". Use "not established" if nobody has. Set `checked` to `true` once the entry matches a statement from the organisation or a regulator. Leave personal details and leaked data out of text and screenshots.
 

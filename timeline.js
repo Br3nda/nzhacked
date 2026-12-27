@@ -51,28 +51,36 @@ async function get(path) {
 
 async function loadEvents() {
   const rows = parseCSV(await (await get('events.csv')).text());
+  // One row per service. Services caught up in the same hack share an id, and so a card.
   const events = rows.filter(e => {
     const ok = /^\d{4}-\d\d-\d\d$/.test(e.date) && dayNumber(e.date) >= 0 && /^[a-z0-9-]+$/.test(e.id);
     if (!ok) console.warn('Skipped a row in events.csv, check its date and id:', e);
     return ok;
   });
-  await Promise.all(events.map(async e => {
-    e.day = dayNumber(e.date);
-    try { e.info = await (await get(`events/${e.id}/info.json`)).json(); }
-    catch (error) { console.warn(error); e.info = {}; }
+  events.forEach(e => { e.day = dayNumber(e.date); });
+  events.sort((a, b) => a.day - b.day);
+  const hacks = [...new Set(events.map(e => e.id))].map(id => {
+    const services = events.filter(e => e.id === id);
+    return { id, services, day: services[0].day, date: services[0].date };
+  });
+  await Promise.all(hacks.map(async h => {
+    try { h.info = await (await get(`events/${h.id}/info.json`)).json(); }
+    catch (error) { console.warn(error); h.info = {}; }
+    h.title = h.info.title || h.services[0].service;
+    h.services.forEach(e => { e.hack = h; });
   }));
-  return events.sort((a, b) => a.day - b.day);
+  return { events, hacks };
 }
 
-function buildCard(e) {
-  const { info } = e;
+function buildCard(hack) {
+  const { info } = hack;
   const li = el('li');
   li.tabIndex = -1;
-  const time = el('time', format(e.day));
-  time.dateTime = e.date;
-  li.append(time, el('h2', e.title));
+  const time = el('time', format(hack.day));
+  time.dateTime = hack.date;
+  li.append(time, el('h2', hack.title));
   if (info.summary) li.append(el('p', info.summary));
-  if (info.affected) li.append(el('p', `Affected: ${info.affected.join(', ')}.`));
+  if (hack.services.length > 1) li.append(el('p', `Services affected: ${hack.services.map(e => e.service).join(', ')}.`));
   li.append(el('p', `AI's role: ${info.ai_role || 'not established'}`, 'meta'));
   if (!info.checked) li.append(el('p', "Not yet checked against the organisation's own statement.", 'meta'));
   const links = el('p', '', 'meta');
@@ -85,14 +93,15 @@ function buildCard(e) {
   if (links.childElementCount) li.append(links);
   if (info.screenshot) {
     const img = el('img');
-    img.src = `events/${e.id}/${encodeURIComponent(info.screenshot)}`;
-    img.alt = info.screenshot_alt || `Screenshot for: ${e.title}`;
+    img.src = `events/${hack.id}/${encodeURIComponent(info.screenshot)}`;
+    img.alt = info.screenshot_alt || `Screenshot for: ${hack.title}`;
     li.append(img);
   }
   return li;
 }
 
 let audio;
+let tones = [];
 // Browsers only allow sound after a click, so Play calls this first.
 function wakeAudio() {
   const Context = window.AudioContext || window.webkitAudioContext;
@@ -111,6 +120,7 @@ function ping(delay) {
   volume.gain.exponentialRampToValueAtTime(0.2, at + 0.01);
   volume.gain.exponentialRampToValueAtTime(0.0001, at + 0.6);
   tone.connect(volume).connect(audio.destination);
+  tones.push(tone);
   tone.start(at);
   tone.stop(at + 0.65);
 }
@@ -118,29 +128,33 @@ function ping(delay) {
 // When each of the four lanes is next free, so names queue instead of overlapping.
 let lanes = [0, 0, 0, 0];
 
-function flyPast(names, delay) {
+// Each name flies past with its own ping. Busy days go faster.
+function announce(names) {
   const seconds = names.length > 4 ? 1.4 : 2.4;
   const now = performance.now() / 1000;
   names.forEach((name, i) => {
     const lane = lanes.indexOf(Math.min(...lanes));
-    const at = Math.max(now + delay + i * 0.15, lanes[lane]);
-    lanes[lane] = at + seconds * 0.8;
+    const delay = Math.max(i * 0.15, lanes[lane] - now);
+    lanes[lane] = now + delay + seconds * 0.8;
     const flyer = el('p', name);
     flyer.style.setProperty('--lane', lane);
     flyer.style.setProperty('--letters', name.length);
     flyer.style.animationDuration = `${seconds}s`;
-    flyer.style.animationDelay = `${at - now}s`;
+    flyer.style.animationDelay = `${delay}s`;
     flyer.onanimationend = () => flyer.remove();
     $('flyover').append(flyer);
+    ping(delay);
   });
 }
 
-function stopFlying() {
+function hush() {
   $('flyover').replaceChildren();
   lanes = [0, 0, 0, 0];
+  tones.forEach(tone => tone.stop());
+  tones = [];
 }
 
-function start(events) {
+function start({ events, hacks }) {
   const last = Math.max(1, dayNumber(todayInNZ()), ...events.map(e => e.day));
   const scrub = $('scrub'), play = $('play'), feed = $('feed');
   const empty = el('li', 'No incidents listed yet.', 'empty');
@@ -148,23 +162,24 @@ function start(events) {
 
   scrub.max = last;
   const perDay = {};
+  for (const h of hacks) h.card = buildCard(h);
   for (const e of events) {
-    e.card = buildCard(e);
     const stack = perDay[e.day] = (perDay[e.day] || 0) + 1;
     e.marker = el('button', '', 'marker');
     e.marker.type = 'button';
-    e.marker.title = `${format(e.day)}: ${e.title}`;
+    e.marker.title = `${format(e.day)}: ${e.service}`;
     e.marker.setAttribute('aria-label', e.marker.title);
     e.marker.style.left = `${e.day / last * 100}%`;
-    e.marker.style.setProperty('--h', `${Math.min(stack * 16 - 4, 56)}px`);
+    e.marker.style.setProperty('--h', `${stack * 9}px`);
     e.marker.onclick = () => {
       pause();
-      stopFlying();
-      e.card.scrollIntoView({ block: 'nearest' });
-      e.card.focus({ preventScroll: true });
+      hush();
+      e.hack.card.scrollIntoView({ block: 'nearest' });
+      e.hack.card.focus({ preventScroll: true });
     };
     $('markers').append(e.marker);
   }
+  $('markers').style.height = `${Math.max(1, ...Object.values(perDay)) * 9 + 12}px`;
   for (let day = 0; day <= last; day++) {
     const isMonthStart = dateAt(day).getUTCDate() === 1 && day / last > 0.2 && day / last < 0.94;
     if (day && !isMonthStart) continue;
@@ -180,21 +195,16 @@ function start(events) {
     if (day === shownDay) return;
     const isNew = e => playing && e.day > shownDay;
     const visible = events.filter(e => e.day <= day);
-    // Incidents on the same day arrive one after another.
-    events.filter(e => isNew(e) && e.day <= day).forEach((e, i) => {
-      ping(i * 0.15);
-      flyPast(e.info.affected || [e.info.organisation || e.title], i * 0.15);
-    });
-    for (const e of events) {
-      e.marker.classList.toggle('hit', e.day <= day);
-      if (e.day > day) { e.card.remove(); e.card.classList.remove('new'); }
-    }
+    const arriving = visible.filter(isNew);
+    if (arriving.length) announce(arriving.map(e => e.service));
+    for (const e of events) e.marker.classList.toggle('hit', e.day <= day);
     empty.remove();
-    for (const e of visible) {
-      if (e.card.isConnected) continue;
-      e.card.classList.toggle('new', isNew(e));
-      const older = events.slice(0, events.indexOf(e)).reverse().find(o => o.card.isConnected);
-      feed.insertBefore(e.card, older ? older.card : null);
+    for (const h of hacks) {
+      if (h.day > day) { h.card.remove(); h.card.classList.remove('new'); }
+      else if (!h.card.isConnected) {
+        h.card.classList.toggle('new', isNew(h));
+        feed.prepend(h.card);
+      }
     }
     if (!visible.length) feed.append(empty);
     shownDay = day;
@@ -204,7 +214,7 @@ function start(events) {
     $('count').textContent = visible.length;
     $('count-label').textContent = !visible.length && events.length
       ? QUIET[Math.floor(day / events[0].day * QUIET.length)]
-      : `${visible.length === 1 ? 'incident' : 'incidents'} so far`;
+      : `${visible.length === 1 ? 'service' : 'services'} affected so far`;
   }
 
   function pause() { playing = false; play.textContent = 'Play'; }
@@ -221,8 +231,8 @@ function start(events) {
   }
 
   play.onclick = () => {
-    if (playing) { stopFlying(); return pause(); }
-    stopFlying();
+    if (playing) { hush(); return pause(); }
+    hush();
     wakeAudio();
     playing = true;
     play.textContent = 'Pause';
@@ -230,7 +240,7 @@ function start(events) {
     previous = performance.now();
     requestAnimationFrame(tick);
   };
-  scrub.oninput = () => { pause(); stopFlying(); show(Number(scrub.value)); };
+  scrub.oninput = () => { pause(); hush(); show(Number(scrub.value)); };
 
   show(last);
 }

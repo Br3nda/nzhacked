@@ -1,4 +1,5 @@
 {
+  "title": "MFAT discloses an attack on a contract system",
   "organisation": "Ministry of Foreign Affairs and Trade",
   "summary": "Someone got into a system used to manage aid delivery partners, run by an outside company. It holds contact details, contract information and some bank account details. MFAT found the attack on 22 November.",
   "ai_role": "not established",

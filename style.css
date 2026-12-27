@@ -23,26 +23,16 @@ a { color: var(--now); }
 .count-label { font: 1.25rem var(--mono); }
 .date { margin: .35rem 0 0; font: 1rem var(--mono); color: var(--now); font-variant-numeric: tabular-nums; }
 
-.track { position: relative; margin: 1.5rem 0 1rem; }
-#markers { position: relative; height: 4.5rem; }
+.track { position: relative; margin: 1.5rem 0 0; }
+#markers { position: relative; }
 .marker {
-  position: absolute; bottom: var(--h); width: 16px; height: 16px; margin-left: -8px;
+  position: absolute; bottom: var(--h); width: 8px; height: 9px; margin-left: -4px;
   padding: 0; border: 0; background: none; cursor: pointer;
   visibility: hidden; /* until the timeline reaches it */
 }
 .marker.hit { visibility: visible; }
-.marker::before { content: ""; position: absolute; left: 7px; top: 14px; width: 2px; height: calc(var(--h) + 2px); background: var(--hit); pointer-events: none; }
-.marker::after {
-  content: ""; position: absolute; inset: 2px;
-  border-radius: 50%; background: var(--hit);
-}
-
-/* Days are close together on a phone, so markers shrink to stay separate. */
-@media (max-width: 40rem) {
-  .marker { width: 8px; margin-left: -4px; }
-  .marker::before { left: 3px; top: 11px; height: calc(var(--h) + 5px); }
-  .marker::after { inset: 4px 0; }
-}
+.marker::before { content: ""; position: absolute; left: 3px; top: 8px; width: 2px; height: calc(var(--h) + 1px); background: var(--hit); pointer-events: none; }
+.marker::after { content: ""; position: absolute; left: 0; top: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--hit); }
 
 /* The thumb is 2px wide so its centre lines up with the markers. */
 #scrub { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 24px; margin: 0; background: none; cursor: pointer; }
@@ -53,7 +43,7 @@ a { color: var(--now); }
 #months { position: relative; height: 1.5rem; font: .8rem var(--mono); color: var(--dim); }
 #months span { position: absolute; padding-left: .35rem; border-left: 1px solid var(--line); }
 
-.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.controls { margin-top: 1.25rem; text-align: center; }
 button#play { min-width: 7rem; padding: .6rem 1.2rem; border: 0; border-radius: 4px; background: var(--now); color: var(--bg); font: 700 1rem var(--mono); cursor: pointer; }
 button#play:hover { background: #86e6f3; }
 

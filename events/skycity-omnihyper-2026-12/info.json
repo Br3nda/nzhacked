@@ -1,5 +1,6 @@
 {
-  "organisation": "SkyCity gift vouchers",
+  "title": "SkyCity gift voucher provider breached",
+  "organisation": "OmniHyper",
   "summary": "OmniHyper, which runs SkyCity's online gift vouchers, was breached. Some gift voucher codes and customer contact details were exposed. SkyCity said no payment card, bank or password information was accessed.",
   "ai_role": "not established",
   "checked": false,
