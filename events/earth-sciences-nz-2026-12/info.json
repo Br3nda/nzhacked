@@ -1,0 +1,17 @@
+{
+  "title": "Earth Sciences New Zealand says someone got into its data",
+  "organisation": "Earth Sciences New Zealand - Te Whatu Ao",
+  "summary": "The public research organisation, formed from NIWA and GNS Science, confirmed the incident on 17 December. It said the data may include sensitive personal information, and it's reviewing what was accessed.",
+  "ai_role": "not established",
+  "checked": true,
+  "sources": [
+    {
+      "title": "RNZ",
+      "url": "https://www.rnz.co.nz/news/business/3340223/more-government-organisations-healthcare-provider-hit-by-cyber-attacks"
+    },
+    {
+      "title": "Earth Sciences New Zealand notice",
+      "url": "https://earthsciences.nz/news/security-incident-notification"
+    }
+  ]
+}

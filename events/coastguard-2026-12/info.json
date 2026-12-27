@@ -1,0 +1,13 @@
+{
+  "title": "Coastguard takes its websites offline after a breach",
+  "organisation": "Coastguard Tautiaki Moana",
+  "summary": "Someone got into its database through a third-party email platform. Coastguard said no full credit card numbers were taken and it's confirming what else was. Rescues, its app and VHF radio weren't affected.",
+  "ai_role": "not established",
+  "checked": false,
+  "sources": [
+    {
+      "title": "1News, 25 December 2026",
+      "url": "https://www.1news.co.nz/2026/12/25/coastguard-hit-by-christmas-day-cyber-attack/"
+    }
+  ]
+}

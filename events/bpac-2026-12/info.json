@@ -1,0 +1,21 @@
+{
+  "title": "Health software outage affects ACC certificates and GP referrals",
+  "organisation": "BPAC Clinical Solutions",
+  "summary": "BPAC found a cyber incident and took software used by doctors and nurses offline, including the service that sends medical certificates to ACC. Services were restored on 24 December. ACC's own systems weren't reported as breached, and BPAC hasn't said whether any information was accessed.",
+  "ai_role": "not established",
+  "checked": true,
+  "sources": [
+    {
+      "title": "RNZ",
+      "url": "https://www.rnz.co.nz/news/business/3340223/more-government-organisations-healthcare-provider-hit-by-cyber-attacks"
+    },
+    {
+      "title": "BPAC status updates",
+      "url": "https://bpacsolutions.co.nz/status-updates"
+    },
+    {
+      "title": "Stuff, on ACC",
+      "url": "https://www.stuff.co.nz/nz-news/361074325/acc-impacted-cyberbreach-hitting-digital-healthcare-service"
+    }
+  ]
+}

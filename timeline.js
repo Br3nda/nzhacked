@@ -44,7 +44,7 @@ function el(tag, text, className) {
 }
 
 async function get(path) {
-  const response = await fetch(path);
+  const response = await fetch(path, { cache: 'no-cache' }); // check for newer data every time
   if (!response.ok) throw new Error(`Couldn't load ${path}`);
   return response;
 }
@@ -157,8 +157,8 @@ function hush() {
 function start({ events, hacks }) {
   const last = Math.max(1, dayNumber(todayInNZ()), ...events.map(e => e.day));
   const scrub = $('scrub'), play = $('play'), feed = $('feed');
-  const empty = el('li', 'No incidents listed yet.', 'empty');
-  let position = last, shownDay = -1, playing = false, previous = 0;
+  const empty = el('li', 'Incidents appear here as the timeline reaches them.', 'empty');
+  let position = 0, shownDay = -1, playing = false, previous = 0;
 
   scrub.max = last;
   const perDay = {};
@@ -236,13 +236,13 @@ function start({ events, hacks }) {
     wakeAudio();
     playing = true;
     play.textContent = 'Pause';
-    if (position >= last) { shownDay = -1; show(0); }
+    if (position >= last || position < 1) { shownDay = -1; show(0); }
     previous = performance.now();
     requestAnimationFrame(tick);
   };
   scrub.oninput = () => { pause(); hush(); show(Number(scrub.value)); };
 
-  show(last);
+  show(0);
 }
 
 loadEvents().then(start).catch(error => {
