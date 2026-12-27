@@ -1,0 +1,13 @@
+{
+  "title": "The Warehouse says 1,840 customers' details were accessed",
+  "organisation": "The Warehouse Group",
+  "summary": "The Marketplace portal, used to manage orders for other sellers' products, was attacked. Names, email addresses, phone numbers, delivery addresses and order details were accessed. The company shut Marketplace down and said its main website, app and store systems weren't affected.",
+  "ai_role": "not established",
+  "checked": false,
+  "sources": [
+    {
+      "title": "1News, 19 December 2026",
+      "url": "https://www.1news.co.nz/2026/12/19/the-warehouse-kmart-join-growing-list-of-retailers-hit-by-cyber-attacks/"
+    }
+  ]
+}
