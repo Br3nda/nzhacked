@@ -1,0 +1,10 @@
+{
+  "organisation": "Woolworths NZ",
+  "summary": "Woolworths suspended online shopping and Everyday Rewards after a cyber incident. Stores stayed open. It later said New Zealand customers' information may have been exposed.",
+  "ai_role": "not established",
+  "checked": false,
+  "sources": [
+    { "title": "1News, 8 December 2026", "url": "https://www.1news.co.nz/2026/12/08/woolworths-shuts-nz-online-shopping-rewards-over-cyber-threat/" },
+    { "title": "1News, 18 December 2026", "url": "https://www.1news.co.nz/2026/12/18/woolworths-cyber-attack-nz-customer-data-may-have-been-exposed/" }
+  ]
+}

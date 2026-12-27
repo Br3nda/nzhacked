@@ -1,0 +1,9 @@
+{
+  "organisation": "Bunnings",
+  "summary": "Parent company Wesfarmers told the ASX about a breach affecting customers in New Zealand and Australia. Customers were reportedly emailed 12 days later.",
+  "ai_role": "not established",
+  "checked": false,
+  "sources": [
+    { "title": "B2B News", "url": "https://b2bnews.co.nz/news/bunnings-data-breach-customers-emailed-12-days-after-asx" }
+  ]
+}
