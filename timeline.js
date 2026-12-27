@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 const START = '2026-11-01';
 const DAYS_PER_SECOND = 1;
+// Shown in turn, spread evenly over the days before the first incident.
+const QUIET = ["It's quiet...", 'Nothing to see here...', 'Still quiet...', 'Did you hear something?', 'Too quiet...'];
 const DAY = 86400000;
 const $ = id => document.getElementById(id);
 
@@ -140,7 +142,6 @@ function start(events) {
     e.marker.style.setProperty('--h', `${Math.min(stack * 16 - 4, 56)}px`);
     e.marker.onclick = () => {
       pause();
-      if (e.day > shownDay) show(e.day);
       e.card.scrollIntoView({ block: 'nearest' });
       e.card.focus({ preventScroll: true });
     };
@@ -183,7 +184,9 @@ function start(events) {
     scrub.setAttribute('aria-valuetext', format(day));
     $('date').textContent = format(day);
     $('count').textContent = visible.length;
-    $('count-label').textContent = `${visible.length === 1 ? 'incident' : 'incidents'} so far`;
+    $('count-label').textContent = !visible.length && events.length
+      ? QUIET[Math.floor(day / events[0].day * QUIET.length)]
+      : `${visible.length === 1 ? 'incident' : 'incidents'} so far`;
   }
 
   function pause() { playing = false; play.textContent = 'Play'; }

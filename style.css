@@ -28,14 +28,14 @@ a { color: var(--now); }
 .marker {
   position: absolute; bottom: var(--h); width: 16px; height: 16px; margin-left: -8px;
   padding: 0; border: 0; background: none; cursor: pointer;
+  visibility: hidden; /* until the timeline reaches it */
 }
-.marker::before { content: ""; position: absolute; left: 7px; top: 14px; width: 2px; height: calc(var(--h) + 2px); background: var(--line); pointer-events: none; }
+.marker.hit { visibility: visible; }
+.marker::before { content: ""; position: absolute; left: 7px; top: 14px; width: 2px; height: calc(var(--h) + 2px); background: var(--hit); pointer-events: none; }
 .marker::after {
   content: ""; position: absolute; inset: 2px;
-  border: 2px solid var(--dim); border-radius: 50%; background: var(--bg);
+  border-radius: 50%; background: var(--hit);
 }
-.marker.hit::before { background: var(--hit); }
-.marker.hit::after { background: var(--hit); border-color: var(--hit); }
 
 /* Days are close together on a phone, so markers shrink to stay separate. */
 @media (max-width: 40rem) {
