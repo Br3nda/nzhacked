@@ -1,0 +1,16 @@
+{
+  "organisation": "New World and PAK'nSAVE",
+  "summary": "Foodstuffs disabled its supermarket websites after detecting an attempted attack. It said no customer data was breached or lost.",
+  "ai_role": "not established",
+  "checked": false,
+  "sources": [
+    {
+      "title": "RNZ",
+      "url": "https://www.rnz.co.nz/news/science-and-technology/3364960/supermarket-website-outages-leave-shoppers-with-disabilities-struggling-to-access-groceries"
+    },
+    {
+      "title": "1News, 25 December 2026",
+      "url": "https://www.1news.co.nz/2026/12/25/new-world-paknsave-websites-down-after-malicious-activities-detected/"
+    }
+  ]
+}

@@ -1,9 +1,12 @@
 {
   "organisation": "RNZ",
-  "summary": "RNZ reported a potential breach. Some staff lost access to wi-fi, editorial systems and the VPN.",
+  "summary": "Some staff lost access to wi-fi, editorial systems and the VPN for a time.",
   "ai_role": "not established",
   "checked": false,
   "sources": [
-    { "title": "Asia Pacific Report, 25 November 2026", "url": "https://asiapacificreport.nz/2026/11/25/rnz-investigating-potential-cyber-breach-second-media-hit-in-two-days/" }
+    {
+      "title": "RNZ",
+      "url": "https://www.rnz.co.nz/news/politics/2770474/rnz-investigating-potential-cyber-breach"
+    }
   ]
 }

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-const START = '2026-10-01';
+const START = '2026-11-01';
+const DAYS_PER_SECOND = 1;
 const DAY = 86400000;
 const $ = id => document.getElementById(id);
 
@@ -88,6 +89,38 @@ function buildCard(e) {
   return li;
 }
 
+let audio;
+// Browsers only allow sound after a click, so Play calls this first.
+function wakeAudio() {
+  const Context = window.AudioContext || window.webkitAudioContext;
+  if (!audio && Context) audio = new Context();
+  if (audio && audio.state === 'suspended') audio.resume();
+}
+
+function ping(delay) {
+  if (!audio) return;
+  const at = audio.currentTime + delay;
+  const tone = audio.createOscillator(), volume = audio.createGain();
+  tone.type = 'sine';
+  tone.frequency.setValueAtTime(1320, at);
+  tone.frequency.exponentialRampToValueAtTime(880, at + 0.5);
+  volume.gain.setValueAtTime(0.0001, at);
+  volume.gain.exponentialRampToValueAtTime(0.2, at + 0.01);
+  volume.gain.exponentialRampToValueAtTime(0.0001, at + 0.6);
+  tone.connect(volume).connect(audio.destination);
+  tone.start(at);
+  tone.stop(at + 0.65);
+}
+
+let lane = 0;
+function flyPast(name, delay) {
+  const flyer = el('p', name);
+  flyer.style.setProperty('--lane', lane++ % 4);
+  flyer.style.animationDelay = `${delay}s`;
+  flyer.onanimationend = () => flyer.remove();
+  $('flyover').append(flyer);
+}
+
 function start(events) {
   const last = Math.max(1, dayNumber(todayInNZ()), ...events.map(e => e.day));
   const scrub = $('scrub'), play = $('play'), feed = $('feed');
@@ -104,7 +137,7 @@ function start(events) {
     e.marker.title = `${format(e.day)}: ${e.title}`;
     e.marker.setAttribute('aria-label', e.marker.title);
     e.marker.style.left = `${e.day / last * 100}%`;
-    e.marker.style.setProperty('--h', `${Math.min(stack * 16, 56)}px`);
+    e.marker.style.setProperty('--h', `${Math.min(stack * 16 - 4, 56)}px`);
     e.marker.onclick = () => {
       pause();
       if (e.day > shownDay) show(e.day);
@@ -114,8 +147,9 @@ function start(events) {
     $('markers').append(e.marker);
   }
   for (let day = 0; day <= last; day++) {
-    if (dateAt(day).getUTCDate() !== 1 || day / last > 0.94) continue;
-    const label = el('span', format(day, { month: 'short' }));
+    const isMonthStart = dateAt(day).getUTCDate() === 1 && day / last > 0.2 && day / last < 0.94;
+    if (day && !isMonthStart) continue;
+    const label = el('span', format(day, day ? { month: 'short' } : { day: 'numeric', month: 'short' }));
     label.style.left = `${day / last * 100}%`;
     $('months').append(label);
   }
@@ -127,6 +161,11 @@ function start(events) {
     if (day === shownDay) return;
     const isNew = e => playing && e.day > shownDay;
     const visible = events.filter(e => e.day <= day);
+    // Incidents on the same day arrive one after another.
+    events.filter(e => isNew(e) && e.day <= day).forEach((e, i) => {
+      ping(i * 0.15);
+      flyPast(e.info.organisation || e.title, i * 0.15);
+    });
     for (const e of events) {
       e.marker.classList.toggle('hit', e.day <= day);
       if (e.day > day) { e.card.remove(); e.card.classList.remove('new'); }
@@ -143,7 +182,8 @@ function start(events) {
     scrub.value = day;
     scrub.setAttribute('aria-valuetext', format(day));
     $('date').textContent = format(day);
-    $('count').textContent = `${visible.length} ${visible.length === 1 ? 'incident' : 'incidents'} so far`;
+    $('count').textContent = visible.length;
+    $('count-label').textContent = `${visible.length === 1 ? 'incident' : 'incidents'} so far`;
   }
 
   function pause() { playing = false; play.textContent = 'Play'; }
@@ -151,18 +191,20 @@ function start(events) {
   function tick(now) {
     if (!playing) return;
     // Cap the step so a background tab doesn't jump ahead when you return.
-    const elapsed = Math.min(now - previous, 250) / 1000;
+    // The first frame's timestamp can be earlier than the click, so never go below zero.
+    const elapsed = Math.max(0, Math.min(now - previous, 250)) / 1000;
     previous = now;
-    show(Math.min(last, position + elapsed * Number($('speed').value)));
+    show(Math.min(last, position + elapsed * DAYS_PER_SECOND));
     if (position >= last) pause();
     else requestAnimationFrame(tick);
   }
 
   play.onclick = () => {
     if (playing) return pause();
-    if (position >= last) show(0);
+    wakeAudio();
     playing = true;
     play.textContent = 'Pause';
+    if (position >= last) { shownDay = -1; show(0); }
     previous = performance.now();
     requestAnimationFrame(tick);
   };

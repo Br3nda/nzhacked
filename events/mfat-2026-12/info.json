@@ -1,0 +1,16 @@
+{
+  "organisation": "Ministry of Foreign Affairs and Trade",
+  "summary": "Someone got into a system used to manage aid delivery partners, run by an outside company. It holds contact details, contract information and some bank account details. MFAT found the attack on 22 November.",
+  "ai_role": "not established",
+  "checked": true,
+  "sources": [
+    {
+      "title": "RNZ",
+      "url": "https://www.rnz.co.nz/news/politics/2957174/mfat-hit-by-cyber-attack"
+    },
+    {
+      "title": "MFAT statement",
+      "url": "https://www.mfat.govt.nz/en/media-and-resources/contract-management-system-cyber-incident"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "organisation": "HEB Construction",
+  "summary": "An external employee management system was accessed. The information includes contact details, bank account details, next of kin and medical practitioners.",
+  "ai_role": "not established",
+  "checked": false,
+  "sources": [
+    {
+      "title": "RNZ",
+      "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks"
+    }
+  ]
+}

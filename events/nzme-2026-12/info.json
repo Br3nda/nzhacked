@@ -1,0 +1,12 @@
+{
+  "organisation": "NZME",
+  "summary": "The New Zealand Herald's owner found unauthorised access to some subscriber systems and turned off commenting as a precaution. It said it had seen no evidence information was extracted or shared.",
+  "ai_role": "not established",
+  "checked": false,
+  "sources": [
+    {
+      "title": "RNZ",
+      "url": "https://www.rnz.co.nz/news/business_media/2988744/unauthorised-access-nz-herald-owner-nzme-hit-in-cyber-attack"
+    }
+  ]
+}

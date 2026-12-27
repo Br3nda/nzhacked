@@ -1,0 +1,12 @@
+{
+  "organisation": "Forest & Bird",
+  "summary": "Names, phone numbers and email addresses were accessed. Forest & Bird said a small subset of people may also have had payment card details, dates of birth and home addresses taken. It was alerted on 18 November.",
+  "ai_role": "not established",
+  "checked": false,
+  "sources": [
+    {
+      "title": "RNZ",
+      "url": "https://www.rnz.co.nz/news/crime-and-justice/2709843/forest-and-bird-supporters-details-stolen-by-hackers"
+    }
+  ]
+}

@@ -10,7 +10,7 @@ Then open http://localhost:8000.
 
 ## Add an incident
 
-1. Add a line to `events.csv`: `date,title,id`. Dates are `YYYY-MM-DD`, from 2026-10-01 on. IDs use lowercase letters, numbers and hyphens.
+1. Add a line to `events.csv`: `date,title,id`. Dates are `YYYY-MM-DD`, from 2026-11-01 on (to go earlier, change `START` in `timeline.js`). Use the date the incident became public, or the date it was found if that is unclear. IDs use lowercase letters, numbers and hyphens.
 2. Create `events/<id>/info.json`:
 
 ```json

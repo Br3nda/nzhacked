@@ -1,0 +1,12 @@
+{
+  "organisation": "Water Services Authority - Taumata Arowai",
+  "summary": "The regulator disconnected a third-party system and warned nearly 5,300 people and organisations of a potential data breach.",
+  "ai_role": "not established",
+  "checked": false,
+  "sources": [
+    {
+      "title": "RNZ",
+      "url": "https://www.rnz.co.nz/news/business/3340223/more-government-organisations-healthcare-provider-hit-by-cyber-attacks"
+    }
+  ]
+}

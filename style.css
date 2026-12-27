@@ -17,23 +17,32 @@ a { color: var(--now); }
 :focus-visible { outline: 2px solid var(--now); outline-offset: 3px; }
 
 .player { margin: 2rem 0; padding-block: 1.5rem; border-block: 1px solid var(--line); }
-.readout { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; }
-.date { margin: 0; font: 700 clamp(1.7rem, 7vw, 3.5rem)/1.1 var(--mono); color: var(--now); font-variant-numeric: tabular-nums; }
-.count { margin: 0; font-family: var(--mono); color: var(--dim); }
+.readout { text-align: center; }
+.count { margin: 0; }
+#count { display: block; font: 700 clamp(8rem, 34vw, 17rem)/.95 var(--mono); color: var(--hit); font-variant-numeric: tabular-nums; }
+.count-label { font: 1.25rem var(--mono); }
+.date { margin: .35rem 0 0; font: 1rem var(--mono); color: var(--now); font-variant-numeric: tabular-nums; }
 
 .track { position: relative; margin: 1.5rem 0 1rem; }
 #markers { position: relative; height: 4.5rem; }
 .marker {
-  position: absolute; bottom: 0; width: 24px; height: 100%; margin-left: -12px;
+  position: absolute; bottom: var(--h); width: 16px; height: 16px; margin-left: -8px;
   padding: 0; border: 0; background: none; cursor: pointer;
 }
-.marker::before { content: ""; position: absolute; left: 11px; bottom: 0; width: 2px; height: var(--h); background: var(--line); }
+.marker::before { content: ""; position: absolute; left: 7px; top: 14px; width: 2px; height: calc(var(--h) + 2px); background: var(--line); pointer-events: none; }
 .marker::after {
-  content: ""; position: absolute; left: 6px; bottom: var(--h); width: 12px; height: 12px;
+  content: ""; position: absolute; inset: 2px;
   border: 2px solid var(--dim); border-radius: 50%; background: var(--bg);
 }
 .marker.hit::before { background: var(--hit); }
 .marker.hit::after { background: var(--hit); border-color: var(--hit); }
+
+/* Days are close together on a phone, so markers shrink to stay separate. */
+@media (max-width: 40rem) {
+  .marker { width: 8px; margin-left: -4px; }
+  .marker::before { left: 3px; top: 11px; height: calc(var(--h) + 5px); }
+  .marker::after { inset: 4px 0; }
+}
 
 /* The thumb is 2px wide so its centre lines up with the markers. */
 #scrub { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 24px; margin: 0; background: none; cursor: pointer; }
@@ -47,7 +56,6 @@ a { color: var(--now); }
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
 button#play { min-width: 7rem; padding: .6rem 1.2rem; border: 0; border-radius: 4px; background: var(--now); color: var(--bg); font: 700 1rem var(--mono); cursor: pointer; }
 button#play:hover { background: #86e6f3; }
-select { margin-left: .4rem; padding: .5rem; border: 1px solid var(--dim); border-radius: 4px; background: var(--panel); color: var(--text); font: inherit; }
 
 #feed { margin: 0; padding: 0; list-style: none; }
 #feed li { padding: 1.25rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
@@ -60,6 +68,22 @@ select { margin-left: .4rem; padding: .5rem; border: 1px solid var(--dim); borde
 #feed .meta a { margin-right: 1rem; }
 #feed img { display: block; max-width: 100%; max-height: 24rem; margin-top: .75rem; border: 1px solid var(--line); }
 #feed .empty { color: var(--dim); }
+/* Names fly in, slow down long enough to read, then fly out. */
+#flyover { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+#flyover p {
+  position: absolute; left: 0; width: 100%; top: calc(16vh + var(--lane) * 13vh);
+  margin: 0; padding: 0 1rem; text-align: center;
+  font: 700 clamp(1.6rem, 6vw, 4rem)/1.1 var(--mono); color: #fff;
+  text-shadow: 0 0 .15em var(--bg), 0 0 .3em var(--bg), 0 0 .6em var(--bg);
+  animation: fly 2.4s linear both;
+}
+@keyframes fly {
+  from { transform: translateX(100%); }
+  20% { transform: translateX(5%); }
+  80% { transform: translateX(-5%); }
+  to { transform: translateX(-100%); }
+}
+@keyframes fade { from, to { opacity: 0; } 20%, 80% { opacity: 1; } }
 #error { color: var(--hit); }
 footer { margin-top: 2rem; color: var(--dim); font-size: .9rem; }
-@media (prefers-reduced-motion: reduce) { #feed li.new { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #feed li.new { animation: none; } #flyover p { animation-name: fade; } }

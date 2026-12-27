@@ -16,8 +16,8 @@
 <main>
   <section class="player" aria-label="Timeline">
     <div class="readout">
-      <p id="date" class="date">&nbsp;</p>
-      <p id="count" class="count"></p>
+      <p class="count"><span id="count">&nbsp;</span> <span id="count-label" class="count-label"></span></p>
+      <p id="date" class="date"></p>
     </div>
     <div class="track">
       <div id="markers"></div>
@@ -26,13 +26,6 @@
     </div>
     <div class="controls">
       <button id="play" type="button">Play</button>
-      <label>Speed
-        <select id="speed">
-          <option value="1">1 day a second</option>
-          <option value="3">3 days a second</option>
-          <option value="7">1 week a second</option>
-        </select>
-      </label>
     </div>
   </section>
   <p id="error" role="alert" hidden></p>
@@ -42,6 +35,7 @@
 <footer>
   <p>Get the data: <a href="events.csv">events.csv</a>, <a href="LICENSE-DATA">CC BY 4.0</a>. Code: <a href="LICENSE">AGPL</a>. Built with help from AI (Claude Code, claude-opus-5-6).</p>
 </footer>
+<div id="flyover" aria-hidden="true"></div>
 <script src="timeline.js"></script>
 </body>
 </html>

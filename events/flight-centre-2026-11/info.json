@@ -1,0 +1,16 @@
+{
+  "organisation": "Flight Centre",
+  "summary": "A third-party accommodation booking system was breached, exposing customer records and some passport details. RNZ reports the New Zealand business was also affected.",
+  "ai_role": "not established",
+  "checked": false,
+  "sources": [
+    {
+      "title": "RNZ",
+      "url": "https://www.rnz.co.nz/news/world/2804955/flight-centre-investigating-cyber-incident-that-exposed-personal-data-and-passport-details"
+    },
+    {
+      "title": "RNZ roundup",
+      "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks"
+    }
+  ]
+}

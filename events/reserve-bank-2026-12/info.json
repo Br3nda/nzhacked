@@ -1,0 +1,16 @@
+{
+  "organisation": "Reserve Bank of New Zealand",
+  "summary": "The bank took its main website down to protect it from a potential exploit, and set up a temporary one. It hasn't reported a breach.",
+  "ai_role": "not established",
+  "checked": false,
+  "sources": [
+    {
+      "title": "RNZ",
+      "url": "https://www.rnz.co.nz/news/business/3167311/reserve-bank-sets-up-second-website-after-cyber-threat"
+    },
+    {
+      "title": "1News, 11 December 2026",
+      "url": "https://www.1news.co.nz/2026/12/11/reserve-bank-takes-website-offline-over-potential-cyber-exploit/"
+    }
+  ]
+}

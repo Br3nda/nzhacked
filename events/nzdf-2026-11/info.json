@@ -1,0 +1,12 @@
+{
+  "organisation": "New Zealand Defence Force",
+  "summary": "The Defence Force's website provider reported unauthorised access. A database for the Force4Families discount scheme, holding names and email addresses, may have been accessed.",
+  "ai_role": "not established",
+  "checked": false,
+  "sources": [
+    {
+      "title": "RNZ",
+      "url": "https://www.rnz.co.nz/news/business_media/2711202/new-zealand-defence-force-confirms-database-compromised-websites-removed-from-service"
+    }
+  ]
+}

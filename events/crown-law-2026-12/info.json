@@ -1,0 +1,12 @@
+{
+  "organisation": "Crown Law",
+  "summary": "The government's legal office is investigating unauthorised access to an IT system in November. It said the incident was contained, and hasn't said what information was affected.",
+  "ai_role": "not established",
+  "checked": false,
+  "sources": [
+    {
+      "title": "RNZ",
+      "url": "https://www.rnz.co.nz/news/politics/3148118/crown-law-hacked-late-last-month"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "organisation": "Bunnings",
+  "summary": "Names, email addresses and phone numbers of about 70,000 customers and suppliers in New Zealand and Australia were accessed. Bunnings found the breach on 9 December.",
+  "ai_role": "Information Age reports Bunnings said the attack was \"AI-powered\". Bunnings' own notice doesn't mention AI.",
+  "checked": true,
+  "sources": [
+    {
+      "title": "RNZ",
+      "url": "https://www.rnz.co.nz/news/business/3158461/bunnings-hit-by-cyber-attack-70-000-customers-affected"
+    },
+    {
+      "title": "Bunnings notice",
+      "url": "https://www.bunnings.co.nz/media-centre/2026/notice-regarding-bunnings-data-breach"
+    },
+    {
+      "title": "Information Age",
+      "url": "https://ia.acs.org.au/article/2026/bunnings-joins-growing-list-of-hacked-australian-businesses.html"
+    }
+  ]
+}

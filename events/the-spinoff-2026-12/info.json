@@ -1,0 +1,12 @@
+{
+  "organisation": "The Spinoff",
+  "summary": "Usernames, email addresses, donation amounts and dates, and the last four digits of card numbers may have been accessed. The Spinoff doesn't store passwords.",
+  "ai_role": "Not established. The Spinoff said the intruder was \"likely a bot\".",
+  "checked": false,
+  "sources": [
+    {
+      "title": "RNZ",
+      "url": "https://www.rnz.co.nz/news/science-and-technology/3020237/the-spinoff-latest-media-company-to-be-hit-by-cybersecurity-breach"
+    }
+  ]
+}
