@@ -1,0 +1,17 @@
+{
+  "title": "The Lines Company says its website server was breached",
+  "organisation": "The Lines Company",
+  "summary": "The electricity distributor was told on 23 December that the server hosting its website was breached in November. Details people sent through its online forms may be affected, including some financial information. It hasn't confirmed whether any were taken.",
+  "ai_role": "not established",
+  "checked": true,
+  "sources": [
+    {
+      "title": "The Lines Company notice",
+      "url": "https://www.thelinescompany.co.nz/news/2026/tlc-website-security-incident/"
+    },
+    {
+      "title": "Threat Intelligence, 24 December 2026",
+      "url": "https://www.threatintel.co.nz/the-lines-company-investigating-cyber-security-breach-involving-third-party-website-provider/"
+    }
+  ]
+}
