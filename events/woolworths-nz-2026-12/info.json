@@ -1,12 +1,16 @@
 {
   "organisation": "Woolworths NZ",
-  "summary": "Woolworths took online services down in New Zealand and Australia after a cyber incident. Stores stayed open. On 18 December it said New Zealand members' names, contact details and dates of birth may have been accessed.",
+  "summary": "Woolworths took online services down in New Zealand and Australia after a second attack. Stores stayed open. The first, disclosed on 4 December, hit a database of 14 million Australian customers, and Woolworths said New Zealand customers weren't affected. On 18 December it said the second may have exposed New Zealand members' names, contact details and dates of birth.",
   "ai_role": "not established",
   "checked": false,
   "sources": [
     {
-      "title": "RNZ",
+      "title": "RNZ, second attack",
       "url": "https://www.rnz.co.nz/news/business/3094889/woolworths-shuts-down-online-shopping-after-further-cyber-breaches"
+    },
+    {
+      "title": "RNZ, first attack",
+      "url": "https://www.rnz.co.nz/news/business/3013215/woolworths-database-breached-by-cyber-criminals"
     },
     {
       "title": "1News, 18 December 2026",

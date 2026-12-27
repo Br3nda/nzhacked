@@ -72,6 +72,7 @@ function buildCard(e) {
   time.dateTime = e.date;
   li.append(time, el('h2', e.title));
   if (info.summary) li.append(el('p', info.summary));
+  if (info.affected) li.append(el('p', `Affected: ${info.affected.join(', ')}.`));
   li.append(el('p', `AI's role: ${info.ai_role || 'not established'}`, 'meta'));
   if (!info.checked) li.append(el('p', "Not yet checked against the organisation's own statement.", 'meta'));
   const links = el('p', '', 'meta');
@@ -114,13 +115,29 @@ function ping(delay) {
   tone.stop(at + 0.65);
 }
 
-let lane = 0;
-function flyPast(name, delay) {
-  const flyer = el('p', name);
-  flyer.style.setProperty('--lane', lane++ % 4);
-  flyer.style.animationDelay = `${delay}s`;
-  flyer.onanimationend = () => flyer.remove();
-  $('flyover').append(flyer);
+// When each of the four lanes is next free, so names queue instead of overlapping.
+let lanes = [0, 0, 0, 0];
+
+function flyPast(names, delay) {
+  const seconds = names.length > 4 ? 1.4 : 2.4;
+  const now = performance.now() / 1000;
+  names.forEach((name, i) => {
+    const lane = lanes.indexOf(Math.min(...lanes));
+    const at = Math.max(now + delay + i * 0.15, lanes[lane]);
+    lanes[lane] = at + seconds * 0.8;
+    const flyer = el('p', name);
+    flyer.style.setProperty('--lane', lane);
+    flyer.style.setProperty('--letters', name.length);
+    flyer.style.animationDuration = `${seconds}s`;
+    flyer.style.animationDelay = `${at - now}s`;
+    flyer.onanimationend = () => flyer.remove();
+    $('flyover').append(flyer);
+  });
+}
+
+function stopFlying() {
+  $('flyover').replaceChildren();
+  lanes = [0, 0, 0, 0];
 }
 
 function start(events) {
@@ -142,6 +159,7 @@ function start(events) {
     e.marker.style.setProperty('--h', `${Math.min(stack * 16 - 4, 56)}px`);
     e.marker.onclick = () => {
       pause();
+      stopFlying();
       e.card.scrollIntoView({ block: 'nearest' });
       e.card.focus({ preventScroll: true });
     };
@@ -165,7 +183,7 @@ function start(events) {
     // Incidents on the same day arrive one after another.
     events.filter(e => isNew(e) && e.day <= day).forEach((e, i) => {
       ping(i * 0.15);
-      flyPast(e.info.organisation || e.title, i * 0.15);
+      flyPast(e.info.affected || [e.info.organisation || e.title], i * 0.15);
     });
     for (const e of events) {
       e.marker.classList.toggle('hit', e.day <= day);
@@ -203,7 +221,8 @@ function start(events) {
   }
 
   play.onclick = () => {
-    if (playing) return pause();
+    if (playing) { stopFlying(); return pause(); }
+    stopFlying();
     wakeAudio();
     playing = true;
     play.textContent = 'Pause';
@@ -211,7 +230,7 @@ function start(events) {
     previous = performance.now();
     requestAnimationFrame(tick);
   };
-  scrub.oninput = () => { pause(); show(Number(scrub.value)); };
+  scrub.oninput = () => { pause(); stopFlying(); show(Number(scrub.value)); };
 
   show(last);
 }

@@ -1,12 +1,47 @@
 {
-  "organisation": "Kathmandu, The Sleep Store and others",
-  "summary": "The third-party loyalty and reviews app was breached, affecting customers of retailers including Kathmandu and The Sleep Store. What was taken differs by retailer.",
+  "organisation": "Yotpo",
+  "affected": [
+    "Kathmandu",
+    "The Sleep Store",
+    "Kmart",
+    "Ruby",
+    "Decjuba",
+    "Bear & Moo",
+    "Rip Curl",
+    "Mocka",
+    "HealthPost",
+    "NZ Muscle",
+    "Kowtow",
+    "Swanndri",
+    "LSKD",
+    "Bushbuck",
+    "Jamie Kay",
+    "Archies Footwear",
+    "Bonds",
+    "Kings Seeds",
+    "Bargain Chemist",
+    "Emma Lewisham",
+    "AS Colour"
+  ],
+  "summary": "The third-party reviews and loyalty app was breached, exposing customer details held for the shops that use it. Shops began telling customers from about 15 December. What was taken differs by shop.",
   "ai_role": "not established",
   "checked": false,
   "sources": [
     {
       "title": "RNZ",
       "url": "https://www.rnz.co.nz/news/business/3227754/new-zealand-retailers-including-sleepstore-kathmandu-face-breach-of-third-party-app-yotpo"
+    },
+    {
+      "title": "RNZ roundup",
+      "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks"
+    },
+    {
+      "title": "1News, 16 December 2026",
+      "url": "https://www.1news.co.nz/2026/12/16/skycity-decjuba-latest-companies-to-be-hit-by-data-breach/"
+    },
+    {
+      "title": "B2B News",
+      "url": "https://b2bnews.co.nz/news/kmart-the-warehouse-hit-as-yotpo-breach-spreads-across-nz-retail/"
     }
   ]
 }

@@ -27,6 +27,8 @@ Then open http://localhost:8000.
 
 3. If you have a screenshot, put it in the same folder. If not, leave out both screenshot lines.
 
+If one breach hit several organisations, such as shops sharing a supplier, add `"affected": ["Shop one", "Shop two"]`. Each name flies past on its own.
+
 For `ai_role`, say who made the claim, such as "The company says attackers used AI tools". Use "not established" if nobody has. Set `checked` to `true` once the entry matches a statement from the organisation or a regulator. Leave personal details and leaked data out of text and screenshots.
 
 ## Publish it
