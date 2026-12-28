@@ -1,0 +1,13 @@
+{
+  "title": "Leak group claims to have Craigs Investment Partners files",
+  "organisation": "Craigs Investment Partners",
+  "summary": "The 2027 Dataleaks group listed Craigs on its leak site and claims to have about 18,000 files, including client and payment records. This is only the group's claim. Craigs hasn't confirmed a breach.",
+  "ai_role": "not established",
+  "checked": false,
+  "sources": [
+    {
+      "title": "Threat Intelligence, 25 December 2026",
+      "url": "https://www.threatintel.co.nz/craigs-investment-partners-listed-by-2027-dataleaks-following-alleged-data-breach/"
+    }
+  ]
+}

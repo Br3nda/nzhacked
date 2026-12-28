@@ -1,0 +1,13 @@
+{
+  "title": "Leak group claims to have Windcave files",
+  "organisation": "Windcave",
+  "summary": "The 2027 Dataleaks group listed the payments company on its leak site and claims to have about 12,000 files, including transaction exports with masked card details and merchant records. This is only the group's claim. Windcave hasn't confirmed a breach.",
+  "ai_role": "not established",
+  "checked": false,
+  "sources": [
+    {
+      "title": "Threat Intelligence, 21 December 2026",
+      "url": "https://www.threatintel.co.nz/windcave-payment-giant-claimed-as-ransomware-victim/"
+    }
+  ]
+}

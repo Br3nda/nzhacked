@@ -1,0 +1,13 @@
+{
+  "title": "Kernel says some KiwiSaver accounts were logged into with reused passwords",
+  "organisation": "Kernel",
+  "summary": "Attackers logged into a small number of customer accounts using emails and passwords leaked from other sites. Kernel told customers on Christmas Eve. It says its own systems weren't breached and no theft of funds has been confirmed.",
+  "ai_role": "not established",
+  "checked": false,
+  "sources": [
+    {
+      "title": "Threat Intelligence, 25 December 2026",
+      "url": "https://www.threatintel.co.nz/kernel-kiwisaver-accounts-accessed-in-christmas-eve-credential-stuffing-attack/"
+    }
+  ]
+}
