@@ -1,0 +1,17 @@
+{
+  "title": "Spark says 85,000 customers' details were accessed",
+  "organisation": "Spark",
+  "summary": "Spark took its Spark and Skinny websites offline on Boxing Day after spotting suspicious activity. Names, emails, phone numbers and account numbers of about 85,000 customers were accessed, and home addresses for about 2,000. Spark says no card or bank details, passwords or ID documents were involved.",
+  "ai_role": "not established",
+  "checked": false,
+  "sources": [
+    {
+      "title": "Stuff, 28 December 2026",
+      "url": "https://www.stuff.co.nz/nz-news/361075111/around-85000-customers-information-accessed-spark-cyber-breach"
+    },
+    {
+      "title": "Chris Lynch Media, 28 December 2026",
+      "url": "https://www.chrislynchmedia.com/news-items/personal-information-of-85000-spark-customers-accessed-in-security-breach/"
+    }
+  ]
+}

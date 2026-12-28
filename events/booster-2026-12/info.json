@@ -1,0 +1,13 @@
+{
+  "title": "Booster says historical customer information was accessed",
+  "organisation": "Booster",
+  "summary": "The KiwiSaver provider says someone accessed historical customer information held in its systems. It says no individual accounts or funds were touched. It hasn't said how many people are affected.",
+  "ai_role": "not established",
+  "checked": false,
+  "sources": [
+    {
+      "title": "1News, 28 December 2026",
+      "url": "https://www.1news.co.nz/2026/12/28/kiwisaver-provider-booster-hit-by-cyber-attack/"
+    }
+  ]
+}
