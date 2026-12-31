@@ -1,0 +1,13 @@
+{
+  "title": "Storage King says customer details were accessed through a supplier",
+  "organisation": "Storage King",
+  "summary": "An automated program got into customer information through a third-party supplier on 28 December. Names, emails and some details of how people used its NZ website were accessed. Storage King says no card details, ID, passwords, phone numbers or addresses were.",
+  "ai_role": "not established",
+  "checked": false,
+  "sources": [
+    {
+      "title": "Stuff live blog, 31 December 2026",
+      "url": "https://www.stuff.co.nz/nz-news/361075845/suspicious-activity-detected-nz-police-servers-applications-taken-offline"
+    }
+  ]
+}

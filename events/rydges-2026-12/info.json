@@ -1,0 +1,13 @@
+{
+  "title": "Rydges says guest details were accessed and used for scam messages",
+  "organisation": "Rydges Hotels & Resorts",
+  "summary": "Guests' names, phone numbers, emails and arrival and departure dates were accessed. Scammers then messaged guests asking them to confirm a wrong booking number. Rydges hasn't said how many guests or which hotels were affected.",
+  "ai_role": "not established",
+  "checked": false,
+  "sources": [
+    {
+      "title": "Stuff live blog, 31 December 2026",
+      "url": "https://www.stuff.co.nz/nz-news/361075845/suspicious-activity-detected-nz-police-servers-applications-taken-offline"
+    }
+  ]
+}

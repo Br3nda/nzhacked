@@ -1,0 +1,13 @@
+{
+  "title": "Pet.kiwi takes its website offline after a breach",
+  "organisation": "Pet.kiwi",
+  "summary": "The pet store found unauthorised activity on 30 December and took its website offline. It says names, emails and phone numbers may have been accessed, and no card details are stored on the site.",
+  "ai_role": "not established",
+  "checked": false,
+  "sources": [
+    {
+      "title": "Stuff live blog, 31 December 2026",
+      "url": "https://www.stuff.co.nz/nz-news/361075845/suspicious-activity-detected-nz-police-servers-applications-taken-offline"
+    }
+  ]
+}
