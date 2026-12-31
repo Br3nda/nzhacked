@@ -55,6 +55,7 @@ date,service,id
 2026-12-22,NZ Smart Referrals,bpac-2026-12
 2026-12-22,Clinical Decision Support,bpac-2026-12
 2026-12-22,TradeWindow Origin,tradewindow-2026-12
+2026-12-22,Metlifecare,metlifecare-2026-12
 2026-12-23,FMG,fmg-2026-12
 2026-12-23,Oceania Healthcare,oceania-healthcare-2026-12
 2026-12-24,New World,foodstuffs-2026-12
@@ -67,3 +68,6 @@ date,service,id
 2026-12-27,NZ Police,police-2026-12
 2026-12-28,Spark,spark-2026-12
 2026-12-28,Booster KiwiSaver,booster-2026-12
+2026-12-29,Renti,renti-2026-12
+2026-12-29,Golf New Zealand,golf-nz-2026-12
+2026-12-31,Auckland Airport The Collection Point,auckland-airport-2026-12

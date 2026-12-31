@@ -1,0 +1,13 @@
+{
+  "title": "Renti says tenants' details were accessed",
+  "organisation": "Renti",
+  "summary": "The tenancy platform says about 15,500 users' details were accessed, including names, emails and phone numbers, and for some also dates of birth and addresses. Someone tried to interfere with 56 users' rent payments, which Renti stopped. It says no card or bank details or ID documents were accessed.",
+  "ai_role": "not established",
+  "checked": false,
+  "sources": [
+    {
+      "title": "1News, 29 December 2026",
+      "url": "https://www.1news.co.nz/2026/12/29/kiwi-tenants-payments-targeted-in-rental-platform-cyber-attack/"
+    }
+  ]
+}
