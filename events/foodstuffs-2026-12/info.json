@@ -1,7 +1,7 @@
 {
   "title": "New World, PAK'nSAVE and Four Square websites taken offline",
   "organisation": "Foodstuffs",
-  "summary": "Foodstuffs disabled its New World, PAK'nSAVE and Four Square websites after detecting an attempted attack. It said no customer data was breached or lost.",
+  "summary": "Foodstuffs disabled its New World, PAK'nSAVE and Four Square websites after detecting an attempted attack on Christmas Eve. On 30 December it said there was no sign customer data had been accessed, and its websites and online shopping were still offline.",
   "ai_role": "not established",
   "checked": false,
   "sources": [
@@ -12,6 +12,10 @@
     {
       "title": "1News, 25 December 2026",
       "url": "https://www.1news.co.nz/2026/12/25/new-world-paknsave-websites-down-after-malicious-activities-detected/"
+    },
+    {
+      "title": "Foodstuffs update, 30 December 2026",
+      "url": "https://www.foodstuffs.co.nz/news-room/2026/grocery-supply-and-online-shopping-update"
     }
   ]
 }

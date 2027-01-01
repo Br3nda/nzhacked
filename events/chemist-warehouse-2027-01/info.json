@@ -1,0 +1,17 @@
+{
+  "title": "Chemist Warehouse takes its website offline after a breach",
+  "organisation": "Chemist Warehouse",
+  "summary": "About 4,300 customers in New Zealand and Australia had personal details accessed. Chemist Warehouse found and shut down the access on 29 December, after it had been hidden in its records for several weeks. Stuff reports medical details weren't accessed.",
+  "ai_role": "not established",
+  "checked": false,
+  "sources": [
+    {
+      "title": "1News, 1 January 2027",
+      "url": "https://www.1news.co.nz/2027/01/01/chemist-warehouse-website-offline-after-records-accessed/"
+    },
+    {
+      "title": "Stuff, 1 January 2027",
+      "url": "https://www.stuff.co.nz/nz-news/361076148/chemist-warehouse-hack-personal-details-accessed-website-taken-down"
+    }
+  ]
+}
